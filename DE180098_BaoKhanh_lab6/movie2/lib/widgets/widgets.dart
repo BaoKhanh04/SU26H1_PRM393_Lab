@@ -1,0 +1,9 @@
+export 'stats_dashboard.dart';
+export 'animated_search_bar.dart';
+export 'genre_chip_section.dart';
+export 'sort_filter_bar.dart';
+export 'movie_card.dart';
+export 'empty_state.dart';
+export 'advanced_filter_sheet.dart';
+export 'movie_detail_widgets.dart';
+export 'trending_carousel.dart';

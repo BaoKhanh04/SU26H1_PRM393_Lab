@@ -1,0 +1,7 @@
+# Ignore all zip archives
+*.zip
+*.ZIP
+
+# Zip folder artifacts
+**/*.zip
+**/*.ZIP
