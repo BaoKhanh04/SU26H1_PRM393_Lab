@@ -1,0 +1,38 @@
+name: shopease
+description: "ShopEase - Product Management & Shopping Cart App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+# ShopEase sử dụng các package sau:
+# - provider: quản lý state cho toàn bộ ứng dụng
+# - go_router: điều hướng giữa các màn hình
+# - http: gọi REST API tới backend Node.js + MongoDB
+# - shared_preferences: lưu trạng thái Remember Me và JWT token
+# - intl: định dạng tiền tệ và ngày tháng
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+  go_router: ^14.6.2
+  http: ^1.2.2
+  shared_preferences: ^2.3.4
+  intl: ^0.20.1
+  cached_network_image: ^3.4.1
+  # image_picker: chọn ảnh từ thư viện / camera để upload.
+  image_picker: ^1.1.2
+  # fl_chart: vẽ biểu đồ doanh thu (bar chart, line chart).
+  fl_chart: ^0.69.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

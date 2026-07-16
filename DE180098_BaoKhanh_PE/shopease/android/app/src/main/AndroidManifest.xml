@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    File: AndroidManifest.xml
+    Mô tả: File cấu hình cho ứng dụng Android của ShopEase.
+    File này KHÔNG liên quan Firebase - chỉ cấu hình cơ bản cho Android + Internet.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        INTERNET permission: Cho phép app gọi REST API tới backend Node.js.
+        Không có quyền này, http.post() sẽ fail với SocketException.
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Phần <application> chứa cấu hình cho app: -->
+    <application
+        android:label="ShopEase"                              <!-- Tên hiển thị trên launcher -->
+        android:name="${applicationName}"                     <!-- Auto-generated bởi Flutter -->
+        android:icon="@mipmap/ic_launcher"                    <!-- Icon app -->
+        android:usesCleartextTraffic="true">                 <!-- Cho phép HTTP (không mã hoá), cần thiết vì localhost API chưa có HTTPS -->
+
+        <!-- MainActivity là entry point của Flutter app: -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <!-- Theme mặc định của Flutter, dùng cho đến khi Flutter engine khởi động xong: -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+
+            <!-- Intent-filter: app sẽ hiển thị trên launcher: -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!--
+            Meta-data flutterEmbedding="2" cho biết dùng Flutter embedding v2.
+            KHÔNG được xoá dòng này, Flutter tool cần nó để generate code.
+        -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <!--
+        Khai báo <queries> cho phép app truy vấn các activity xử lý text (Process Text).
+        Flutter cần để hỗ trợ tính năng Process Text.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>
